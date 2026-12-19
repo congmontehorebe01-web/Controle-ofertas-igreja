@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de Ofertas da Igreja</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <h1>Controle de Ofertas da Igreja</h1>
+  <p>Dízimo, ofertas e missões em fundos separados — tesoureiro lança, pastor acompanha.</p>
+</header>
+<main>
+  <div id="msg"></div>
+  <section id="loginCard" class="card">
+    <h2>Entrar</h2>
+    <p class="muted">Use o e-mail e a senha criados no Supabase (Authentication &gt; Users). O pastor entra com a conta dele, o tesoureiro com a dele.</p>
+    <label>E-mail</label>
+    <input id="email" type="email" placeholder="voce@igreja.com" autocomplete="username">
+    <label>Senha</label>
+    <input id="senha" type="password" placeholder="••••••••" autocomplete="current-password">
+    <div class="row" style="margin-top:14px">
+      <button id="btnEntrar">Entrar</button>
+      <button id="btnSair" class="ghost hidden">Sair</button>
+    </div>
+    <p id="quem" class="muted"></p>
+  </section>
+  <section id="app" class="hidden">
+    <div class="tabs">
+      <button id="tabLancar" class="active">Lançar</button>
+      <button id="tabPainel">Painel</button>
+      <button id="tabHistorico">Histórico</button>
+    </div>
+    <section id="abaLancar" class="card">
+      <h2>Lançar</h2>
+      <p id="avisoPastor" class="muted hidden">Você está como pastor (somente leitura). Só o tesoureiro pode lançar.</p>
+      <div id="formLancar">
+        <div class="row">
+          <div><label>Tipo</label>
+            <select id="direcao"><option value="entrada">Entrada</option><option value="saida">Saída</option></select>
+          </div>
+          <div><label>Fundo</label>
+            <select id="fundo"><option value="dizimo">Dízimo</option><option value="oferta">Oferta</option><option value="missao">Missão</option></select>
+          </div>
+        </div>
+        <label>Tipo de lançamento</label>
+        <select id="tipo"></select>
+        <div class="row">
+          <div><label>Valor (R$)</label><input id="valor" type="number" min="0.01" step="0.01" placeholder="0,00"></div>
+          <div><label>Data</label><input id="data" type="date"></div>
+        </div>
+        <div class="row">
+          <div><label>Culto</label>
+            <select id="culto"><option value="">—</option><option>Domingo manhã</option><option>Domingo noite</option><option>Quarta-feira</option><option>Sexta-feira</option><option>Culto especial</option></select>
+          </div>
+          <div><label>Forma</label>
+            <select id="forma"><option value="dinheiro">Dinheiro</option><option value="pix">Pix</option><option value="transferencia">Transferência</option></select>
+          </div>
+        </div>
+        <div id="campoDizimista">
+          <label>Nome do dizimista (opcional — só o tesoureiro vê)</label>
+          <input id="dizimista" type="text" placeholder="Nome, se quiser registrar">
+        </div>
+        <label>Observação (opcional)</label>
+        <input id="descricao" type="text" placeholder="Ex.: oferta do culto de domingo">
+        <div style="margin-top:14px"><button id="btnSalvar">Salvar lançamento</button></div>
+      </div>
+    </section>
+    <section id="abaPainel" class="card hidden">
+      <h2>Painel do mês</h2>
+      <label>Mês</label>
+      <input id="mes" type="month">
+      <div class="grid3" style="margin-top:12px">
+        <div class="box"><small>Dízimos</small><b class="verde" id="tDizimo">R$ 0,00</b></div>
+        <div class="box"><small>Ofertas</small><b class="verde" id="tOferta">R$ 0,00</b></div>
+        <div class="box"><small>Missões recebidas</small><b class="verde" id="tMissaoIn">R$ 0,00</b></div>
+        <div class="box"><small>Missões enviadas</small><b class="vermelho" id="tMissaoOut">R$ 0,00</b></div>
+        <div class="box"><small>Saldo de missões</small><b id="tMissaoSaldo">R$ 0,00</b></div>
+        <div class="box"><small>Despesas da igreja</small><b class="vermelho" id="tDespesa">R$ 0,00</b></div>
+        <div class="box"><small>Total de entradas</small><b class="verde" id="tEntradas">R$ 0,00</b></div>
+        <div class="box"><small>Total de saídas</small><b class="vermelho" id="tSaidas">R$ 0,00</b></div>
+        <div class="box"><small>Saldo do mês</small><b id="tSaldo">R$ 0,00</b></div>
+      </div>
+      <h3>Resumo para o WhatsApp</h3>
+      <pre id="resumo">Selecione o mês para gerar o resumo.</pre>
+      <button id="btnCopiar">Copiar resumo</button>
+    </section>
+    <section id="abaHistorico" class="card hidden">
+      <h2>Histórico</h2>
+      <label>Filtrar por fundo</label>
+      <select id="filtroFundo"><option value="">Todos</option><option value="dizimo">Dízimos</option><option value="oferta">Ofertas</option><option value="missao">Missões</option><option value="despesa">Saídas / Despesas</option></select>
+      <div style="overflow-x:auto;margin-top:10px">
+        <table><thead><tr><th>Data</th><th>Fundo</th><th>Tipo</th><th>Valor</th><th></th></tr></thead>
+        <tbody id="lista"></tbody></table>
+      </div>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
