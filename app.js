@@ -35,11 +35,17 @@ function initClient() {
 function atualizarTipos() {
   const direcao = $('direcao').value;
   const fundoSel = $('fundo');
+  // Guarda o fundo escolhido antes de remontar a lista: antes, remontar
+  // a lista voltava sempre para o primeiro (dízimo), então trocar para
+  // oferta ou missão não mudava o tipo. Corrigido 2026-12-19.
+  const fundoAntes = fundoSel.value;
   if (direcao === 'saida') {
     fundoSel.innerHTML = '<option value="missao">Missão (envio)</option><option value="despesa">Despesa da igreja</option>';
   } else {
     fundoSel.innerHTML = '<option value="dizimo">Dízimo</option><option value="oferta">Oferta</option><option value="missao">Missão</option>';
   }
+  const opcoes = Array.from(fundoSel.options).map((o) => o.value);
+  if (opcoes.includes(fundoAntes)) fundoSel.value = fundoAntes;
   const fundo = fundoSel.value;
   const lista = (TIPOS[direcao] && TIPOS[direcao][fundo]) || [];
   $('tipo').innerHTML = lista.map((t) => '<option>' + t + '</option>').join('');
