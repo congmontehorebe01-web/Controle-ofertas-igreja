@@ -124,7 +124,13 @@ async function buscarMes() {
   const mes = $('mes').value;
   if (!mes) return [];
   const inicio = mes + '-01';
-  const fim = new Date(new Date(inicio).getFullYear(), new Date(inicio).getMonth() + 1, 1).toISOString().slice(0, 10);
+  // Fim do mês por conta de texto, sem new Date(): new Date("2026-12-01")
+  // é meia-noite UTC, que no Brasil ainda é 30/11, e o mês voltava um —
+  // o intervalo ficava vazio e o Painel sempre zerava. Corrigido 2026-12-19.
+  const partes = mes.split('-').map(Number);
+  const anoFim = partes[1] === 12 ? partes[0] + 1 : partes[0];
+  const mesFim = partes[1] === 12 ? 1 : partes[1] + 1;
+  const fim = anoFim + '-' + String(mesFim).padStart(2, '0') + '-01';
   // Pastor não recebe a coluna dizimista. Tesoureiro recebe tudo.
   const colunas = (perfil && perfil.role === 'pastor')
     ? 'id,fundo,direcao,tipo,descricao,valor,culto,forma,data,created_at'
